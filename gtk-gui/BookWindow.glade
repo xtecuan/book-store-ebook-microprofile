@@ -2,6 +2,28 @@
 <!-- Generated with glade 3.40.0 -->
 <interface>
   <requires lib="gtk+" version="3.24"/>
+  <object class="GtkAdjustment" id="adjustment1">
+    <property name="upper">100</property>
+    <property name="step-increment">1</property>
+    <property name="page-increment">10</property>
+  </object>
+  <object class="GtkAdjustment" id="adjustment2">
+    <property name="upper">100</property>
+    <property name="step-increment">1</property>
+    <property name="page-increment">10</property>
+  </object>
+  <object class="GtkListStore" id="liststoreBooks">
+    <columns>
+      <!-- column-name title -->
+      <column type="gchararray"/>
+      <!-- column-name author -->
+      <column type="gchararray"/>
+      <!-- column-name price -->
+      <column type="gdouble"/>
+      <!-- column-name pages -->
+      <column type="gint"/>
+    </columns>
+  </object>
   <object class="GtkListStore" id="liststoreLanguages">
     <columns>
       <!-- column-name languagesNames -->
@@ -31,13 +53,11 @@
     <property name="window-position">center</property>
     <property name="gravity">center</property>
     <child>
-      <!-- n-columns=3 n-rows=10 -->
+      <!-- n-columns=3 n-rows=13 -->
       <object class="GtkGrid" id="BookGrid">
         <property name="visible">True</property>
         <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
-        <property name="row-homogeneous">True</property>
-        <property name="column-homogeneous">True</property>
         <child>
           <object class="GtkLabel" id="labelTitle">
             <property name="visible">True</property>
@@ -258,6 +278,75 @@
           <packing>
             <property name="left-attach">2</property>
             <property name="top-attach">9</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkTreeView" id="books">
+            <property name="visible">True</property>
+            <property name="can-focus">True</property>
+            <property name="hadjustment">adjustment1</property>
+            <property name="hscroll-policy">natural</property>
+            <property name="vadjustment">adjustment2</property>
+            <property name="vscroll-policy">natural</property>
+            <property name="model">liststoreBooks</property>
+            <property name="enable-grid-lines">horizontal</property>
+            <child internal-child="selection">
+              <object class="GtkTreeSelection"/>
+            </child>
+            <child>
+              <object class="GtkTreeViewColumn" id="titleTVColumn">
+                <property name="sizing">autosize</property>
+                <property name="title" translatable="yes">Title</property>
+                <child>
+                  <object class="GtkCellRendererText" id="titleCellRendered"/>
+                  <attributes>
+                    <attribute name="text">0</attribute>
+                  </attributes>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkTreeViewColumn" id="authorTVColumn">
+                <property name="sizing">autosize</property>
+                <property name="title" translatable="yes">Author</property>
+                <child>
+                  <object class="GtkCellRendererText" id="authorCellRendered"/>
+                  <attributes>
+                    <attribute name="text">1</attribute>
+                  </attributes>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkTreeViewColumn" id="priceTVColumn">
+                <property name="sizing">autosize</property>
+                <property name="title" translatable="yes">Price</property>
+                <child>
+                  <object class="GtkCellRendererText" id="priceCellRendered"/>
+                  <attributes>
+                    <attribute name="text">2</attribute>
+                  </attributes>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkTreeViewColumn" id="pagesTVColumn">
+                <property name="sizing">autosize</property>
+                <property name="title" translatable="yes">Pages</property>
+                <child>
+                  <object class="GtkCellRendererText" id="pagesCellRendered"/>
+                  <attributes>
+                    <attribute name="text">3</attribute>
+                  </attributes>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="left-attach">0</property>
+            <property name="top-attach">10</property>
+            <property name="width">3</property>
+            <property name="height">3</property>
           </packing>
         </child>
         <child>

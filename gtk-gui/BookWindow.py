@@ -26,6 +26,10 @@ class BookForm:
         # Mostrar la ventana principal
         self.window = self.builder.get_object("BookWindow")
         self.window.connect("destroy", Gtk.main_quit)
+        # Llenar datos desde API
+        self.liststoreBooks = self.builder.get_object("liststoreBooks")
+        self.treeview = self.builder.get_object("books")
+        self.load_books()
         self.window.show_all()
     
     def resetButton_clicked_cb(self, widget):
@@ -78,11 +82,32 @@ class BookForm:
             if response.status_code == 201 or response.status_code == 200:
                 print("Libro guardado con éxito.")
                 self.reset()
+                self.load_books()  # Recargar la lista de libros
             else:
                 print(f"Error al guardar el libro: {response.status_code}")
                 print(response.text)
         except requests.exceptions.RequestException as e:
             print(f"Error de conexión: {e}")
+
+    def load_books(self):
+        try:
+            response = requests.get("http://localhost:8080/restapi/books")
+            response.raise_for_status()
+            books = response.json()   # Asumiendo que retorna lista de dicts
+
+            # Limpiar store primero
+            self.liststoreBooks.clear()
+
+            for book in books:
+                title = book.get("title", "")
+                author = book.get("author", "")
+                price = float(book.get("price", 0))
+                pages = int(book.get("pages", 0))
+
+                self.liststoreBooks.append([title, author, price, pages])
+
+        except Exception as e:
+            print("Error cargando libros:", e)
 
 # Iniciar la aplicación
 if __name__ == "__main__":
